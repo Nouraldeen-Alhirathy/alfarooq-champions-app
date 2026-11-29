@@ -100,25 +100,6 @@
       margin-bottom: 18px;
     }
 
-    .device-pill {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: #e2e8f0;
-      font-size: 13px;
-      margin-bottom: 16px;
-      line-height: 1.5;
-    }
-
-    .device-pill strong {
-      color: var(--cyan);
-    }
-
     .cta-btn {
       display: flex;
       align-items: center;
@@ -148,27 +129,6 @@
       color: var(--green);
       font-weight: 500;
       line-height: 1.55;
-    }
-
-    .notes-box {
-      display: none;
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      text-align: right;
-      font-size: 13px;
-      color: #cbd5e1;
-      line-height: 1.65;
-      white-space: pre-line;
-    }
-
-    .notes-title {
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 13px;
-      margin-bottom: 4px;
     }
 
     details {
@@ -254,11 +214,7 @@
       تابع جدول المباريات، النتائج المباشرة، الهدافين، وشارك في مسابقة التوقعات أولًا بأول.
     </p>
 
-    <div class="device-pill" id="devicePill">
-      جارٍ اختيار النسخة الأنسب لهاتفك...
-    </div>
-
-    <a id="primaryDownloadBtn" class="cta-btn" href="https://github.com/Nouraldeen-Alhirathy/alfarooq-champions-app/releases/latest/download/app-release-universal.apk">
+    <a id="primaryDownloadBtn" class="cta-btn" href="https://github.com/Nouraldeen-Alhirathy/alfarooq-champions-app/releases/latest/download/app-arm64-v8a-release.apk">
       <span>تحميل التطبيق الآن</span>
     </a>
 
@@ -266,11 +222,6 @@
     <p class="install-tip" style="margin-top:6px;margin-bottom:0;color:#64748b;">
       إذا لم يتثبت الملف على هاتف قديم جدًا، يمكنك اختيار «نسخة 32-بت (19.2 MB)» أو «النسخة الشاملة» من الخيارات أدناه.
     </p>
-
-    <section class="notes-box" id="notesBox">
-      <div class="notes-title">ما الجديد في هذا الإصدار:</div>
-      <div id="releaseNotesText"></div>
-    </section>
 
     <details>
       <summary>
@@ -403,10 +354,6 @@
           if (data && data.tag_name) {
             document.getElementById("versionBadge").textContent = "الإصدار الرسمي " + data.tag_name;
           }
-          if (data && data.body && data.body.trim()) {
-            document.getElementById("releaseNotesText").textContent = data.body.trim();
-            document.getElementById("notesBox").style.display = "block";
-          }
         } catch (_) {}
       }
 
@@ -416,12 +363,10 @@
         const chosen = VARIANTS[abiKey] || VARIANTS.universal;
         const targetUrl = BASE + chosen.file;
         const btn = document.getElementById("primaryDownloadBtn");
-        const pill = document.getElementById("devicePill");
         const autoNote = document.getElementById("autoNote");
 
         btn.href = targetUrl;
         btn.innerHTML = "<span>تحميل التطبيق الآن (" + chosen.size + ")</span>";
-        pill.innerHTML = 'النسخة المرشحة لجهازك: <strong>' + chosen.label + "</strong>";
 
         if (/Android/i.test(navigator.userAgent || "")) {
           autoNote.textContent = "بدأ التحميل تلقائيًا — إذا لم يبدأ اضغط زر التحميل أعلاه";
