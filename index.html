@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>دوري أبطال الفاروق 1448هـ — التحميل الرسمي</title>
+  <meta name="description" content="حمّل التطبيق الرسمي لدوري أبطال الفاروق 1448هـ — جدول المباريات، النتائج المباشرة، ومسابقـة التوقعات." />
+  <meta name="theme-color" content="#080c16" />
+  <link rel="icon" type="image/png" href="assets/tournament_logo.png" />
+  <style>
+    @font-face {
+      font-family: "Plex";
+      src: url("assets/IBMPlexSansArabic-Medium.ttf") format("truetype");
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Plex";
+      src: url("assets/IBMPlexSansArabic-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-top: #0b1220;
+      --bg-mid: #080c16;
+      --bg-bottom: #061018;
+      --card: rgba(14, 23, 42, 0.88);
+      --gold: #ffb800;
+      --gold-soft: rgba(255, 184, 0, 0.14);
+      --green: #00e676;
+      --cyan: #38bdf8;
+      --text: #f4f7fb;
+      --muted: #94a3b8;
+      --border: rgba(255, 184, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100dvh;
+      font-family: "Plex", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 85% 48% at 50% 0%, rgba(255, 184, 0, 0.16), transparent 64%),
+        radial-gradient(ellipse 90% 42% at 50% 100%, rgba(0, 230, 118, 0.10), transparent 60%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(12px);
+      text-align: center;
+    }
+
+    .logo {
+      width: 124px;
+      height: 124px;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.45));
+      margin-bottom: 10px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(255, 184, 0, 0.35);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .device-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #e2e8f0;
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .device-pill strong {
+      color: var(--cyan);
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ffb800 0%, #f59e0b 100%);
+      color: #080c16;
+      font-size: 17px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(255, 184, 0, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    .auto-note {
+      margin-top: 12px;
+      min-height: 20px;
+      font-size: 12.5px;
+      color: var(--green);
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
+    .notes-box {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: right;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .notes-title {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    details {
+      margin-top: 18px;
+      text-align: right;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 14px;
+    }
+
+    summary {
+      cursor: pointer;
+      color: #cbd5e1;
+      font-size: 13.5px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .variants {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .variant-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: border-color 0.15s ease;
+    }
+
+    .variant-link:hover {
+      border-color: rgba(255, 184, 0, 0.45);
+    }
+
+    .variant-meta {
+      color: var(--muted);
+      font-size: 11.5px;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .variant-badge {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .install-tip {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <img class="logo" src="assets/tournament_logo.png" alt="شعار دوري أبطال الفاروق" />
+    <div>
+      <span class="eyebrow" id="versionBadge">الإصدار الرسمي</span>
+    </div>
+    <h1>دوري أبطال الفاروق 1448هـ</h1>
+    <p class="subtitle">
+      تابع جدول المباريات، النتائج المباشرة، الهدافين، وشارك في مسابقة التوقعات أولًا بأول.
+    </p>
+
+    <div class="device-pill" id="devicePill">
+      جارٍ اختيار النسخة الأنسب لهاتفك...
+    </div>
+
+    <a id="primaryDownloadBtn" class="cta-btn" href="https://github.com/Nouraldeen-Alhirathy/alfarooq-champions-app/releases/latest/download/app-release-universal.apk">
+      <span>تحميل التطبيق الآن</span>
+    </a>
+
+    <p class="auto-note" id="autoNote"></p>
+
+    <section class="notes-box" id="notesBox">
+      <div class="notes-title">ما الجديد في هذا الإصدار:</div>
+      <div id="releaseNotesText"></div>
+    </section>
+
+    <details>
+      <summary>
+        <span>خيارات التحميل اليدوي لجميع المعماريات</span>
+        <span>▾</span>
+      </summary>
+      <div class="variants" id="variantsList"></div>
+    </details>
+
+    <p class="install-tip">
+      بعد اكتمال التحميل، افتح ملف APK واضغط «تثبيت». إذا طلب النظام السماح بالتثبيت من المتصفح فاختر «سماح».
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      const BASE = "https://github.com/Nouraldeen-Alhirathy/alfarooq-champions-app/releases/latest/download/";
+      const RELEASES_API = "https://api.github.com/repos/Nouraldeen-Alhirathy/alfarooq-champions-app/releases/latest";
+
+      const VARIANTS = {
+        "arm64-v8a": {
+          file: "app-arm64-v8a-release.apk",
+          label: "نسخة الهواتف الحديثة (64-bit / ARM64)",
+          size: "~19.4 MB",
+          badge: "الأخف والأكثر شيوعًا"
+        },
+        "armeabi-v7a": {
+          file: "app-armeabi-v7a-release.apk",
+          label: "نسخة هواتف 32-bit (ARMv7)",
+          size: "~19.2 MB",
+          badge: "خفيفة 32-بت"
+        },
+        "x86_64": {
+          file: "app-x86_64-release.apk",
+          label: "نسخة معالجات x86_64",
+          size: "~19.6 MB",
+          badge: "x86_64"
+        },
+        "universal": {
+          file: "app-release-universal.apk",
+          label: "النسخة الشاملة لكل الأجهزة (Universal)",
+          size: "~40.0 MB",
+          badge: "شاملة لكل الأجهزة"
+        }
+      };
+
+      const variantsListEl = document.getElementById("variantsList");
+      Object.keys(VARIANTS).forEach(function (key) {
+        const v = VARIANTS[key];
+        const a = document.createElement("a");
+        a.className = "variant-link";
+        a.href = BASE + v.file;
+        a.innerHTML =
+          '<div><div>' + v.label + '</div><span class="variant-meta">' + v.file + " • " + v.size + '</span></div>' +
+          '<span class="variant-badge">' + v.badge + "</span>";
+        variantsListEl.appendChild(a);
+      });
+
+      async function detectAbi() {
+        const ua = navigator.userAgent || "";
+        const isAndroid = /Android/i.test(ua);
+        let arch = "";
+        let bitness = "";
+
+        try {
+          if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+            const hi = await navigator.userAgentData.getHighEntropyValues(["architecture", "bitness"]);
+            arch = (hi.architecture || "").toLowerCase();
+            bitness = (hi.bitness || "").toLowerCase();
+          }
+        } catch (_) {}
+
+        if (isAndroid) {
+          if (arch.indexOf("arm") !== -1) {
+            return bitness === "32" ? "armeabi-v7a" : "arm64-v8a";
+          }
+          if (arch.indexOf("x86") !== -1) {
+            return bitness === "64" ? "x86_64" : "universal";
+          }
+          if (/aarch64|arm64|armv8/i.test(ua)) return "arm64-v8a";
+          if (/armv7|armeabi/i.test(ua)) return "armeabi-v7a";
+          if (/x86_64|amd64/i.test(ua)) return "x86_64";
+          // Most modern Android Chrome UAs hide exact arch under frozen UA ("Android 10; K");
+          // default safely to universal unless 64-bit hint was confirmed above.
+          return "universal";
+        }
+        return "universal";
+      }
+
+      async function loadLatestReleaseMeta() {
+        try {
+          const res = await fetch(RELEASES_API, { cache: "no-store" });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.tag_name) {
+            document.getElementById("versionBadge").textContent = "الإصدار الرسمي " + data.tag_name;
+          }
+          if (data && data.body && data.body.trim()) {
+            document.getElementById("releaseNotesText").textContent = data.body.trim();
+            document.getElementById("notesBox").style.display = "block";
+          }
+        } catch (_) {}
+      }
+
+      loadLatestReleaseMeta();
+
+      detectAbi().then(function (abiKey) {
+        const chosen = VARIANTS[abiKey] || VARIANTS.universal;
+        const targetUrl = BASE + chosen.file;
+        const btn = document.getElementById("primaryDownloadBtn");
+        const pill = document.getElementById("devicePill");
+        const autoNote = document.getElementById("autoNote");
+
+        btn.href = targetUrl;
+        btn.innerHTML = "<span>تحميل التطبيق الآن (" + chosen.size + ")</span>";
+        pill.innerHTML = 'النسخة المرشحة لجهازك: <strong>' + chosen.label + "</strong>";
+
+        if (/Android/i.test(navigator.userAgent || "")) {
+          autoNote.textContent = "بدأ التحميل تلقائيًا — إذا لم يبدأ اضغط زر التحميل أعلاه";
+          setTimeout(function () {
+            window.location.href = targetUrl;
+          }, 700);
+        } else {
+          autoNote.textContent = "افتح هذا الرابط من هاتفك الأندرويد أو اضغط زر التحميل لحفظ ملف APK";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
