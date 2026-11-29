@@ -263,6 +263,9 @@
     </a>
 
     <p class="auto-note" id="autoNote"></p>
+    <p class="install-tip" style="margin-top:6px;margin-bottom:0;color:#64748b;">
+      إذا لم يتثبت الملف على هاتف قديم جدًا، يمكنك اختيار «نسخة 32-بت (19.2 MB)» أو «النسخة الشاملة» من الخيارات أدناه.
+    </p>
 
     <section class="notes-box" id="notesBox">
       <div class="notes-title">ما الجديد في هذا الإصدار:</div>
@@ -326,35 +329,70 @@
         variantsListEl.appendChild(a);
       });
 
+      function getWebGlRenderer() {
+        try {
+          const canvas = document.createElement("canvas");
+          const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+          if (!gl) return "";
+          const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+          return dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "") : "";
+        } catch (_) {
+          return "";
+        }
+      }
+
       async function detectAbi() {
         const ua = navigator.userAgent || "";
-        const isAndroid = /Android/i.test(ua);
+        const plat = (navigator.platform || "").toLowerCase();
         let arch = "";
         let bitness = "";
 
         try {
           if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
-            const hi = await navigator.userAgentData.getHighEntropyValues(["architecture", "bitness"]);
+            const hi = await navigator.userAgentData.getHighEntropyValues([
+              "architecture",
+              "bitness",
+              "platformVersion",
+              "model"
+            ]);
             arch = (hi.architecture || "").toLowerCase();
             bitness = (hi.bitness || "").toLowerCase();
           }
         } catch (_) {}
 
-        if (isAndroid) {
-          if (arch.indexOf("arm") !== -1) {
-            return bitness === "32" ? "armeabi-v7a" : "arm64-v8a";
-          }
-          if (arch.indexOf("x86") !== -1) {
-            return bitness === "64" ? "x86_64" : "universal";
-          }
-          if (/aarch64|arm64|armv8/i.test(ua)) return "arm64-v8a";
-          if (/armv7|armeabi/i.test(ua)) return "armeabi-v7a";
-          if (/x86_64|amd64/i.test(ua)) return "x86_64";
-          // Most modern Android Chrome UAs hide exact arch under frozen UA ("Android 10; K");
-          // default safely to universal unless 64-bit hint was confirmed above.
+        const isAndroid =
+          /Android/i.test(ua) ||
+          plat.indexOf("aarch64") !== -1 ||
+          plat.indexOf("linux arm") !== -1;
+
+        if (!isAndroid) {
+          return "arm64-v8a";
+        }
+
+        if (arch.indexOf("x86") !== -1 || /x86_64|amd64/i.test(ua) || plat.indexOf("x86_64") !== -1) {
+          return bitness === "32" ? "universal" : "x86_64";
+        }
+
+        if (bitness === "32" || /armv7|armeabi/i.test(ua) || plat.indexOf("armv7") !== -1) {
+          return "armeabi-v7a";
+        }
+
+        if (bitness === "64" || /aarch64|arm64/i.test(ua) || plat.indexOf("aarch64") !== -1) {
+          return "arm64-v8a";
+        }
+
+        const gpu = getWebGlRenderer();
+        if (/adreno\s*\(tm\)\s*[23]\d\d|mali-4\d\d|mali-t[67]\d\d/i.test(gpu)) {
+          return "armeabi-v7a";
+        }
+
+        if (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 2) {
           return "universal";
         }
-        return "universal";
+
+        // Modern Android Chrome uses User-Agent Reduction (blank architecture/bitness & frozen "Android 10; K");
+        // modern non-Go 64-bit phones run ARM64 cleanly.
+        return "arm64-v8a";
       }
 
       async function loadLatestReleaseMeta() {
